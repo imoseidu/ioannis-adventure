@@ -266,7 +266,7 @@
   // Jump button. It takes its own finger, so he can walk with one thumb and jump with the other.
   const jumpBtn = document.createElement('div');
   jumpBtn.id = 'jumpBtn'; jumpBtn.textContent = 'JUMP'; jumpBtn.setAttribute('role', 'button');
-  jumpBtn.style.cssText = 'position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));' +
+  jumpBtn.style.cssText = 'position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));' +
     'width:84px;height:84px;border-radius:50%;box-sizing:border-box;display:none;align-items:center;justify-content:center;' +
     'background:rgba(110,60,180,.85);border:4px solid #8fe0a0;color:#fff;font:bold 18px monospace;z-index:1;' +
     'touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;';
