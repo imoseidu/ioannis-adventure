@@ -154,7 +154,7 @@
     beep([220, 140, 90], 0.14, 'sawtooth', 0.3);
     if (lives > 0) return;
     set('over');
-    say({ text: '<h2>Out of lives!</h2>Back to the start of the road.', button: 'Try again', onNext: () => restart() });
+    say({ text: '<h2>yati you losing for?</h2>', button: 'try again..', onNext: () => restart() });
   }
 
   const held = new Map(), keys = new Set();

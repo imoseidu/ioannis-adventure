@@ -12,13 +12,13 @@
   const OPPONENTS = [
     { id: 'long', name: 'Long Nguyen', stripe: '#2f7fc4', speed: 90, flight: 1.45, mistake: 0.23, spread: 0.65,
       intro: 'Your new friend Long is up first.',
-      hello: 'Ready, bro? No mercy!', scores: ['YES!', 'Did you see that?'], loses: ['Oops..', 'Nice one!'] },
+      hello: 'Ready, bro? No mercy!', scores: ['YES!', 'Did you see that?'], loses: ['Oops..', 'Good job Johnny'] },
     { id: 'imose', name: 'Imose', stripe: '#c0468c', speed: 130, flight: 1.1, mistake: 0.14, spread: 0.9,
-      intro: 'Imose enters the tournament. She loves a corner shot.',
-      hello: "Pame re bubla, paaame", scores: ['Malaka', 'Paaame re losermu', 'Ti are you losing for?'], loses: ['take these nuts', '...'] },
+      intro: 'Imose\'s turn. She loves a corner shot.',
+      hello: "Pame re bubla, paaame", scores: ['Malaka','Ti are you losing for?'], loses: ['take these nuts', '...'] },
     { id: 'dad', name: 'Dad', stripe: '#c94a3a', speed: 185, flight: 0.88, mistake: 0.09, spread: 0.92,
-      intro: 'The final opponent: your dad, blessed with divine speed.',
-      hello: 'PAME', scores: ['I still got it', 'Faster, my son!'], loses: ['Bravo re malaka!', 'Kala..'] },
+      intro: 'The final opponent: your DAD',
+      hello: 'PAME', scores: ['Neeee', 'Faster, my boy!'], loses: ['Bravo re malaka!', 'Kala..'] },
   ];
 
   // ====== sound ======
@@ -131,7 +131,7 @@
   // the opening view of Tolo. Phones only allow sound after a tap, so the music starts with the button
   function start() {
     setState('title');
-    show({ cls: 'low', text: '<h2>Level 2: Tolo Beach</h2>The journey continues by the sea.<br>Turn your sound on.', button: 'Pame!',
+    show({ cls: 'low', text: '<h2>Level 2: Tolo Beach</h2>The journey continues by the sea.<br>', button: 'Pame!',
       onNext: () => { if (!song) startMusic(); setState('pan'); } });
     // some browsers (Chrome, coming from level 1) allow sound straight away; phones wait for the button
     unlockAudio();
@@ -143,7 +143,7 @@
       text: 'Welcome to Tolo Ioannis. Let’s play a game of raketta. Defeat your opponents, prove your skills, and claim the next legendary treasure!' }), 900);
   }
   function tournament() {
-    show({ text: '<h2>THE TOLO BEACH CHAMPIONSHIP</h2>Three challengers. One champion.', button: 'Next', onNext: howTo });
+    show({ text: '<h2>THE TOLO BEACH CHAMPIONSHIP</h2>Three challengers. One champion.', button: 'Pame', onNext: howTo });
   }
   function howTo() {
     show({ speaker: 'How to play', button: "Let's play", onNext: () => matchIntro(0),
@@ -302,8 +302,8 @@
     beep([523, 659, 784, 1047, 1319], 0.18, 'triangle', 0.3);
     setTimeout(() => show({ speaker: "The Champion's Racket", button: 'Next', cls: 'reward',
       text: 'This legendary item will accompany you on the adventures ahead.',
-      onNext: () => show({ speaker: 'Nike', portrait: nikeFace, cls: 'reward', text: 'BRAVO! Your skill is undeniable.', button: 'To be continued...',
-        onNext: () => show({ cls: 'reward', text: '<h2>Level 2 complete!</h2>Your students are waiting.', button: 'Pame to level 3', onNext: goToLevel3 }) }) }), 2600);
+      onNext: () => show({ speaker: 'Nike', portrait: nikeFace, cls: 'reward', text: 'BRAVO YANAKITO!',
+        onNext: () => show({ cls: 'reward', text: '<h2>Level 2 complete!</h2>', button: 'Pame to level 3', onNext: goToLevel3 }) }) }), 2600);
   }
 
   // fade the song out, then open the classroom
