@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Ioannis's Adventure</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #screen #hermes { width: 96px; height: 128px; }
+  #screen.reward { background: none; align-items: flex-end; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="screen" hidden>
+  <div id="box">
+    <canvas id="hermes" width="48" height="64" hidden></canvas>
+    <div id="speaker" hidden></div>
+    <div id="text"></div>
+    <button id="next"></button>
+  </div>
+</div>
+<script>
+  window.addEventListener('error', function (e) {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9;background:#fff;color:#a00;border:3px solid #a00;padding:8px;font:13px monospace';
+    d.textContent = 'Game error: ' + (e.message || 'could not load ' + (e.target && e.target.src));
+    document.body.appendChild(d);
+  }, true);
+</script>
+<script src="character.js"></script>
+<script src="cast.js"></script>
+<script src="level4.js"></script>
+</body>
+</html>

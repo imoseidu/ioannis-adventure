@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Ioannis's Adventure</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #game { image-rendering: auto; }
+  #screen { align-items: flex-end; }
+  #photo, #letter { position: fixed; inset: 0; z-index: 5; animation: in 1s ease both; }
+  #photo[hidden], #letter[hidden] { display: none; }
+  @keyframes in { from { opacity: 0; } }
+  #photo { background: #000; display: flex; flex-direction: column; align-items: center;
+    padding: env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 14px); }
+  #photo img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+  #photo span { color: #fff; font-size: 15px; padding-top: 10px; animation: blink 1.4s infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
+  #letter { background: rgba(30, 12, 55, .92); display: flex; align-items: center; justify-content: center;
+    padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 14px); }
+  #paper { width: min(100%, 440px); max-height: 100%; overflow-y: auto; touch-action: pan-y; background: #fbf3e0;
+    border: 4px double #8a55c2; border-radius: 14px; padding: 22px 20px; text-align: center;
+    font: 17px/1.6 Georgia, "Times New Roman", serif; box-shadow: 0 0 40px rgba(255, 205, 110, .55); }
+  #paper p { margin: 0; }
+  #heart { color: #e0335a; font-size: 40px; line-height: 1; margin: 12px 0 0; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="screen" hidden>
+  <div id="box">
+    <div id="speaker" hidden></div>
+    <div id="text"></div>
+    <button id="next"></button>
+  </div>
+</div>
+<div id="photo" hidden><img id="pic" alt=""><span>tap to continue</span></div>
+<div id="letter" hidden>
+  <div id="paper">
+    <p>happy birthday and merry christmas bubla!! i hope you’re having a lovely day today, dedicated towards you and you only! i’m so proud of you for achieving your dreams, that’s an accomplishment! thank you for our recent times together, thank you for being in my life and for being in this journey with me. i appreciate you and i’m so grateful and excited to where we’re heading. i love you yanis. sagapw!</p>
+    <p id="heart">♥</p>
+    <button id="next2" style="margin-top:14px;font:bold 16px ui-monospace,Menlo,monospace;background:#3fae83;color:#fff;border:0;border-bottom:4px solid #24705a;border-radius:10px;padding:12px 24px">tap to continue</button>
+  </div>
+</div>
+<script>
+  window.addEventListener('error', function (e) {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9;background:#fff;color:#a00;border:3px solid #a00;padding:8px;font:13px monospace';
+    d.textContent = 'Game error: ' + (e.message || 'could not load ' + (e.target && e.target.src));
+    document.body.appendChild(d);
+  }, true);
+</script>
+<script src="character.js"></script>
+<script src="cast.js"></script>
+<script src="level5.js"></script>
+</body>
+</html>

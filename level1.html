@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Ioannis's Adventure</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" hidden>
+  <div id="place">📍 Drepano Mandarin Field</div>
+  <div id="counter">🍊 <span id="count">0 / 0</span></div>
+</div>
+
+<div id="screen">
+  <div id="box">
+    <canvas id="hermes" width="48" height="64" hidden></canvas>
+    <div id="speaker" hidden></div>
+    <div id="text"></div>
+    <button id="next"></button>
+  </div>
+</div>
+
+<script src="character.js"></script>
+<script src="level1.js"></script>
+</body>
+</html>
