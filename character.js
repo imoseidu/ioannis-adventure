@@ -293,3 +293,15 @@
   if (typeof module !== 'undefined') module.exports = api;
   else root.Ioannis = api;
 })(this);
+
+// iPhone: stop the magnifying bubble and text selection when he holds a finger on the game.
+// Buttons, dialogue boxes, the letter and the photos are left alone so they still tap and scroll.
+if (typeof document !== 'undefined') {
+  const hold = e => { if (e.cancelable && !(e.target.closest && e.target.closest('button, a, #box, #paper, #photo'))) e.preventDefault(); };
+  document.addEventListener('touchstart', hold, { passive: false });
+  document.addEventListener('touchmove', hold, { passive: false });
+  document.addEventListener('selectstart', e => e.preventDefault());
+}
+
+// iPhone: play the music even when the ring/silent switch is on silent (iOS 16.4 and newer)
+try { if (typeof navigator !== 'undefined' && navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older phones */ }

@@ -185,7 +185,7 @@
 
   function title() {
     state = 'intro'; $('hud').hidden = true;
-    show({ cls: 'black', button: 'Start', text: '<h2>Ioannis’s Adventure</h2>',
+    show({ cls: 'black', button: 'Start', text: '<h2>IOANNIS’S ADVENTURE</h2>',
       onNext: () => { if (!wantMusic) startMusic(); intro(); } });
   }
   function intro() {
@@ -202,15 +202,15 @@
   }
   function howTo() {
     show({ button: 'PAME!', text: `<h2>How to play</h2><ul>
-      <li><b>Jump:</b> Double tap.</li>
-      <li><b>Watch out for rats</li>
+      <li><b>Jump:</b> tap the JUMP button.</li>
+      <li><b>Watch out for rats</b></li>
       <li><b>Your mission:</b> collect ALL the mandarins in the field to unlock your first reward!</li></ul>`,
       onNext: () => { hide(); state = 'play'; } });
   }
   function reward() {
     state = 'talk';
     show({ speaker: 'Hermes', button: 'Pame to level 2',
-      text: '“BRAVO! You have collected every mandarin in Drepano! Your reward is the <b>Dragonfruit of Life</b>.”',
+      text: '“BRAVO!! Your reward is a <b>DRAGONFRUIT</b>.”',
       onNext: () => { $('next').onclick = null; fadeMusic(0, 1.2); setTimeout(() => { location.href = 'level2.html'; }, 1250); } });   // next level lives in its own page
   }
 
@@ -221,7 +221,7 @@
     updateCounter(); beep([200, 130, 90], 0.12, 'sawtooth');
     if (hearts > 0) return;
     state = 'talk'; fingers.clear();
-    show({ button: 'PAME!', text: `<h2>Out of hearts!</h2>Back to the start of the field. You keep your ${got()} mandarins.`,
+    show({ button: 'PAME!', text: `<h2>yati you losing for?</h2>try again..`,
       onNext: () => { hide(); restartTrack(); state = 'play'; } });
   }
 
@@ -263,6 +263,23 @@
   window.addEventListener('blur', () => { pointer = null; fingers.clear(); });
   document.addEventListener('contextmenu', e => e.preventDefault());
   document.addEventListener('dblclick', e => e.preventDefault());
+  // Jump button. It takes its own finger, so he can walk with one thumb and jump with the other.
+  const jumpBtn = document.createElement('div');
+  jumpBtn.id = 'jumpBtn'; jumpBtn.textContent = 'JUMP'; jumpBtn.setAttribute('role', 'button');
+  jumpBtn.style.cssText = 'position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));' +
+    'width:84px;height:84px;border-radius:50%;box-sizing:border-box;display:none;align-items:center;justify-content:center;' +
+    'background:rgba(110,60,180,.85);border:4px solid #8fe0a0;color:#fff;font:bold 18px monospace;z-index:1;' +
+    'touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;';
+  document.body.appendChild(jumpBtn);
+  let jumpAsked = -1e9;                  // remembers a press made just before he lands
+  const heldSide = () => [...fingers.values()].pop() || (pointer ? pointer.side : 0);
+  jumpBtn.addEventListener('pointerdown', e => {
+    e.preventDefault(); e.stopPropagation(); unlockAudio();
+    jumpBtn.style.transform = 'scale(.9)'; jumpAsked = clock;
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => jumpBtn.addEventListener(n, () => { jumpBtn.style.transform = ''; }));
+  jumpBtn.addEventListener('touchstart', e => e.preventDefault(), { passive: false });   // no iPhone bubble or zoom
+
   // keyboard, for testing on your computer
   window.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') fingers.set('kl', -1);
@@ -282,8 +299,9 @@
     if (state === 'win') { winTime += dt; if (winTime > 4) reward(); return; }
     if (state !== 'play') return;
 
-    const held = [...fingers.values()].pop() || (pointer ? pointer.side : 0);
+    const held = heldSide();
     if (held) hero.left = held < 0;
+    if (clock - jumpAsked < 0.15 && hero.grounded && clock >= hero.cooldown) { jump(held); jumpAsked = -1e9; }
     if (clock < oofUntil) hero.vx = hero.left ? 40 : -40;
     else if (hero.grounded) hero.vx = held * WALK_SPEED;
     else if (held) hero.vx = held * WALK_SPEED;
@@ -635,6 +653,7 @@
   function loop(now) {
     const dt = Math.min(0.033, (now - last) / 1000); last = now;
     update(dt); draw();
+    jumpBtn.style.display = state === 'play' ? 'flex' : 'none';
     requestAnimationFrame(loop);
   }
   resize(); reset(); title(); requestAnimationFrame(loop);
