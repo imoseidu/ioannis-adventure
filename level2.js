@@ -12,7 +12,7 @@
   const OPPONENTS = [
     { id: 'long', name: 'Long Nguyen', stripe: '#2f7fc4', speed: 90, flight: 1.45, mistake: 0.23, spread: 0.65,
       intro: 'Your new friend Long is up first.',
-      hello: 'Ready, bro? No mercy!', scores: ['YES!', 'Did you see that?'], loses: ['Oops..', 'Good job Johnny'] },
+      hello: 'Ready, bro? No mercy!', scores: ['YES!', 'Did you see that?'], loses: ['Oops..'] },
     { id: 'imose', name: 'Imose', stripe: '#c0468c', speed: 130, flight: 1.1, mistake: 0.14, spread: 0.9,
       intro: 'Imose\'s turn. She loves a corner shot.',
       hello: "Pame re bubla, paaame", scores: ['Malaka','Ti are you losing for?'], loses: ['take these nuts', '...'] },
