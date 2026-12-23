@@ -221,7 +221,6 @@ const BOOK_IMG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcgAAAJcCAMAAABK
     }
     cloud(cx, cy + 62, 1.15 + Math.sin(t * 9) * 0.05, t);
     [-70, -45, 45, 70].forEach((d, i) => { for (let y = 0; y < 34; y += 2) R(cx + d + Math.sin(y / 5 + t * 8 + i) * 4, cy - 66 + y, 2, 2, '#4f8a2a'); });
-    text('PRRRRFFFT!', W / 2 + 2, 14, C.line, 4); text('PRRRRFFFT!', W / 2, 12, '#7a3f12', 4);
   }
 
   // ---------- the class reacts ----------

@@ -257,30 +257,42 @@
       glow(x, y - 8, 22, 'rgba(255,170,60,.7)'); for (let i = 0; i < 3; i++) oval(x - 5 + i * 5, y - 5 - Math.abs(Math.sin(clock * 7 + i)) * 4, 3.5, 7, i === 1 ? '#ffd23c' : '#ff8a2c'); });
   }
 
-  // ---------- scene: the treasure valley ----------
+  // ---------- scene: the summit of Mount Olympus ----------
+  function column(x, base, h) {
+    box(x - 9, base - 6, 18, 6, '#d8cbe0'); box(x - 7, base - h, 14, h - 6, '#f6f0fa');
+    [-4, 0, 4].forEach(d => box(x + d - 0.5, base - h + 4, 1.5, h - 12, '#cbbcd8'));
+    box(x - 9, base - h - 5, 18, 5, '#e8b23f'); box(x - 11, base - h - 9, 22, 4, '#fff0cc');
+    for (let i = 0; i < 9; i++) oval(x - 8 + (i % 2) * 3 + Math.sin(i * 1.4) * 9, base - h + 6 + i * (h - 20) / 9, 3.4, 2.2, i % 2 ? '#3fae83' : '#2f8a5c');
+  }
   function valley() {
     const gy = ground(), cx = W / 2;
-    box(0, 0, W, H, down(0, gy, ['#173a78', '#3f86b8', '#bfe6e0', '#fff3c0']));
-    for (let i = 0; i < 11; i++) { const a = -Math.PI * (i + 0.5) / 11 + Math.sin(clock * 0.4) * 0.05; shape([[cx, gy - 30], [cx + Math.cos(a - 0.05) * H, gy - 30 + Math.sin(a - 0.05) * H], [cx + Math.cos(a + 0.05) * H, gy - 30 + Math.sin(a + 0.05) * H]], 'rgba(255,240,180,.16)'); }
-    [-1, 1].forEach(s => {
-      [[0.34, 150, '#3f7a6a'], [0.5, 112, '#3f8a52'], [0.66, 70, '#5aa648']].forEach(([out, h, c], k) => {
-        const x = cx + s * W * out;
-        shape([[x - 55, gy], [x - 22, gy - h * 0.7], [x - 6, gy - h], [x + 12, gy - h * 0.75], [x + 55, gy]], c);
-        if (k < 2) { box(x - 3, gy - h * 0.72, 5, h * 0.72, 'rgba(215,245,255,.8)'); for (let i = 0; i < 5; i++) box(x - 2 + i % 3, gy - h * 0.72 + (clock * 45 + i * 17) % (h * 0.72), 1, 5, '#fff'); }
-      });
+    box(0, 0, W, H, down(0, gy, ['#1b1650', '#4a3590', '#b06aa8', '#ffc58a', '#fff0c4']));
+    for (let i = 0; i < 40; i++) box(rnd(i) * W, rnd(i + 90) * H * 0.22, 1, 1, `rgba(255,255,230,${0.3 + 0.5 * Math.abs(Math.sin(clock * 2 + i))})`);
+    for (let i = 0; i < 11; i++) { const a = -Math.PI * (i + 0.5) / 11 + Math.sin(clock * 0.4) * 0.05; shape([[cx, gy - 110], [cx + Math.cos(a - 0.05) * H, gy - 110 + Math.sin(a - 0.05) * H], [cx + Math.cos(a + 0.05) * H, gy - 110 + Math.sin(a + 0.05) * H]], 'rgba(255,235,170,.13)'); }
+    glow(cx, gy - 140, 130, 'rgba(255,230,160,.75)');
+    // the snowy peaks around the summit
+    [[-0.42, 120, '#6d5c9c'], [0.44, 138, '#6d5c9c'], [-0.22, 88, '#584a86'], [0.24, 80, '#584a86']].forEach(([out, h, c]) => {
+      const x = cx + out * W, y = gy - 14;
+      shape([[x - 70, y], [x - 26, y - h * 0.66], [x - 4, y - h], [x + 16, y - h * 0.72], [x + 70, y]], c);
+      shape([[x - 19, y - h * 0.75], [x - 4, y - h], [x + 16, y - h * 0.72], [x + 7, y - h * 0.77], [x, y - h * 0.67], [x - 8, y - h * 0.79]], '#fdf6ff');
     });
-    box(0, gy - 6, W, H - gy + 6, down(gy - 6, H, ['#8fd05c', '#3d8a44', '#1f5a40']));
-    // pool and waterfalls
-    oval(cx, gy + 58, W * 0.42, 20, '#3d9ac8'); oval(cx, gy + 56, W * 0.36, 14, '#66bfe0');
-    [-48, 48].forEach(d => { box(cx + d - 11, gy + 18, 22, 38, down(gy + 18, gy + 56, ['#d8f4ff', '#7cc8e8'])); for (let i = 0; i < 8; i++) box(cx + d - 10 + (i * 7) % 20, gy + 18 + (clock * 50 + i * 13) % 36, 1.4, 5, '#fff'); oval(cx + d, gy + 56, 16, 4, '#eefbff'); });
-    for (let i = 0; i < 60; i++) {                       // mandarins and flowers
-      const x = rnd(i) * W, y = gy + 4 + rnd(i + 33) * (H - gy - 8);
-      if (Math.abs(x - cx) < 75 && y < gy + 70) continue;
-      oval(x, y + 1, 6, 3, '#2f7040'); oval(x, y - 2, 3.4, 3.2, ['#ff9a2c', '#ff9a2c', '#e8485a', '#b06ae0', '#fff'][i % 5]);
-    }
-    [-1, 1].forEach(s => { const x = cx + s * Math.min(W / 2 - 16, 90); line([[x, gy + 6], [x, gy - 22]], 5, '#7a5232');
-      [[0, -34, 17], [-11, -25, 11], [11, -26, 12]].forEach(([dx, dy, r]) => oval(x + dx, gy + dy, r, r * 0.9, '#2f8a48'));
-      [[-8, -32], [6, -38], [10, -24], [-2, -24]].forEach(([dx, dy]) => oval(x + dx, gy + dy, 2.8, 2.8, '#ff9a2c')); });
+    shape([[cx - 88, gy - 14], [cx - 50, gy - 70], [cx - 34, gy - 92], [cx + 36, gy - 92], [cx + 54, gy - 66], [cx + 90, gy - 14]], '#7b6aa8');
+    temple(cx, gy - 95, 70);
+    // a sea of clouds below the peaks
+    for (let i = 0; i < 9; i++) cloud(W * i / 8 + Math.sin(clock * 0.3 + i) * 6, gy - 16 + (i % 2) * 8, 22, i % 2 ? '#fdeee6' : '#f4dcea');
+    // marble terrace of the gods
+    box(0, gy - 6, W, H - gy + 6, down(gy - 6, H, ['#f4eefa', '#cdbbe0', '#8d76b0']));
+    box(0, gy - 6, W, 3, '#e8b23f');
+    for (let i = -6; i <= 6; i++) line([[cx + i * 24, gy - 3], [cx + i * 66, H]], 1, 'rgba(110,80,150,.35)');
+    [8, 26, 52, 88, 136, 200].forEach(d => box(0, gy + d, W, 1, 'rgba(110,80,150,.35)'));
+    [-1, 1].forEach(s => {
+      column(cx + s * Math.min(W / 2 - 13, 100), gy + 8, 128);
+      const x = cx + s * Math.min(W / 2 - 34, 72), y = gy + 34;                 // flaming bowls
+      shape([[x - 11, y], [x + 11, y], [x + 5, y + 9], [x - 5, y + 9]], '#e8b23f'); box(x - 3, y + 9, 6, 10, '#c98a28'); box(x - 8, y + 19, 16, 3, '#c98a28');
+      glow(x, y - 8, 22, 'rgba(255,170,60,.7)'); for (let i = 0; i < 3; i++) oval(x - 5 + i * 5, y - 5 - Math.abs(Math.sin(clock * 7 + i)) * 4, 3.5, 7, i === 1 ? '#ffd23c' : '#ff8a2c');
+    });
+    for (let i = 0; i < 16; i++)                          // laurel leaves and gold sparks drifting down
+      oval((rnd(i) * W + Math.sin(clock + i) * 9 + W) % W, (rnd(i + 33) * gy + clock * 14) % gy, 2.4, 1.4, ['#3fae83', '#ffe79a', '#b06ae0'][i % 3]);
   }
   function chest(x, y, openness, shake) {
     g.save(); g.translate(x + Math.sin(clock * 55) * shake, y); g.rotate(Math.sin(clock * 37) * shake * 0.012);
